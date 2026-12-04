@@ -105,18 +105,18 @@
         <h2 id="media-title">Press &amp; Recognition</h2>
         <p class="media-subtitle">Selected features across research, media, and impact.</p>
         <div class="star-trajectory">
-          <svg class="star-trail" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="trail-gradient" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a6a6a1" stop-opacity=".08"/><stop offset=".6" stop-color="#e0e0dc" stop-opacity=".42"/><stop offset="1" stop-color="#d8bf85" stop-opacity=".85"/></linearGradient></defs><path d="M50 12 C 9 65, 92 111, 50 145 S 9 244, 50 279 S 86 361, 50 394" fill="none" stroke="url(#trail-gradient)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+          <svg class="star-trail" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="trail-gradient" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a6a6a1" stop-opacity=".08"/><stop offset=".6" stop-color="#e0e0dc" stop-opacity=".42"/><stop offset="1" stop-color="#d8bf85" stop-opacity=".85"/></linearGradient><linearGradient id="future-gradient" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d8bf85" stop-opacity=".85"/><stop offset=".55" stop-color="#d8bf85" stop-opacity=".35"/><stop offset="1" stop-color="#d8bf85" stop-opacity="0"/></linearGradient></defs><path d="M50 12 C 9 65, 92 111, 50 145 S 9 244, 50 279 S 86 361, 50 394" fill="none" stroke="url(#trail-gradient)" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path class="future-trail" fill="none" stroke="url(#future-gradient)" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
           <ol class="publications media-timeline">
+          <li class="paper-card">
+            <time class="timeline-date" datetime="2025-04">April 2025</time>
+            <div class="paper-meta">Ivan Allen College of Liberal Arts</div>
+            <div class="paper-title"><a href="https://iac.gatech.edu/featured-news/04/2025/responsible-ai-checklist" target="_blank" rel="noopener noreferrer">Researchers Recommend Asking These 8 Questions to Use AI Responsibly <span aria-hidden="true">↗</span></a></div>
+          </li>
           <li class="paper-card latest">
             <time class="timeline-date" datetime="2026-12">December 2026</time>
             <div class="paper-meta">Georgia Tech Research News Center</div>
             <div class="paper-title"><a href="https://www.news.research.gatech.edu/2026/12/03/georgia-tech-researchers-show-how-design-more-accessible-ai" target="_blank" rel="noopener noreferrer">Georgia Tech Researchers Show How to Design More Accessible AI <span aria-hidden="true">↗</span></a></div>
             <div class="recognition-badges"><span class="recognition-badge award-badge">🏆 Best Paper Honorable Mention · ACM IDC 2026 (WIP)</span></div>
-          </li>
-          <li class="paper-card">
-            <time class="timeline-date" datetime="2025-04">April 2025</time>
-            <div class="paper-meta">Ivan Allen College of Liberal Arts</div>
-            <div class="paper-title"><a href="https://iac.gatech.edu/featured-news/04/2025/responsible-ai-checklist" target="_blank" rel="noopener noreferrer">Researchers Recommend Asking These 8 Questions to Use AI Responsibly <span aria-hidden="true">↗</span></a></div>
           </li>
           </ol>
         </div>
@@ -127,6 +127,8 @@
         const track = document.querySelector('.star-trajectory');
         const svg = track.querySelector('.star-trail');
         const path = svg.querySelector('path');
+        const tail = svg.querySelector('.future-trail');
+        const gradient = svg.querySelector('#future-gradient');
         const cards = [...track.querySelectorAll('.paper-card')];
         function alignTrail() {
           const bounds = svg.getBoundingClientRect();
@@ -142,6 +144,15 @@
           const vertical = Math.abs(b[1]-a[1]) > Math.abs(b[0]-a[0]);
           const d = vertical ? 'M '+a.join(' ')+' Q '+(mx+10)+' '+my+' '+b.join(' ') : 'M '+a.join(' ')+' Q '+mx+' '+(my-9)+' '+b.join(' ');
           path.setAttribute('d',d);
+          const mainGradient = svg.querySelector('#trail-gradient');
+          mainGradient.setAttribute('gradientUnits','userSpaceOnUse');
+          mainGradient.setAttribute('x1',a[0]); mainGradient.setAttribute('y1',a[1]);
+          mainGradient.setAttribute('x2',b[0]); mainGradient.setAttribute('y2',b[1]);
+          const end = vertical ? [b[0], Math.min(bounds.height + 8,b[1]+32)] : [bounds.width-3,b[1]-5];
+          const c = vertical ? [b[0]-9,b[1]+(end[1]-b[1])/2] : [(b[0]+end[0])/2,b[1]+9];
+          tail.setAttribute('d','M '+b.join(' ')+' Q '+c.join(' ')+' '+end.join(' '));
+          gradient.setAttribute('x1',b[0]); gradient.setAttribute('y1',b[1]);
+          gradient.setAttribute('x2',end[0]); gradient.setAttribute('y2',end[1]);
         }
         alignTrail();
         if ('ResizeObserver' in window) new ResizeObserver(alignTrail).observe(track);
