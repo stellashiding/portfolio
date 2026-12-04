@@ -68,6 +68,14 @@
         .media-timeline .paper-card::before { left:-20px; top:6px; }
         .star-trail { width:16px; height:100%; top:0; }
       }
+      .home .media-coverage { border-top:none; padding-top:10px; }
+      .media-trophy { font-size:.7em; vertical-align:.08em; }
+      .type-line { position:relative; display:inline-grid; max-width:100%; vertical-align:baseline; }
+      .type-line .type-reserve,.type-line .type-visible { grid-area:1/1; }
+      .type-line .type-visible { display:none; }
+      .type-accessible { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+      .type-line.is-typing .type-reserve { visibility:hidden; }
+      .type-line.is-typing .type-visible { display:block; }
     </style>
   </head>
   <body class="home">
@@ -102,8 +110,8 @@
         </nav>
       </section>
       <section class="media-coverage" aria-labelledby="media-title">
-        <h2 id="media-title">Press &amp; Recognition</h2>
-        <p class="media-subtitle">Selected features across research, media, and impact.</p>
+        <h2 id="media-title"><span class="media-trophy" aria-hidden="true">🏆</span> <span class="type-line" data-type-speed="42"><span class="type-reserve" aria-hidden="true">Press &amp; Recognition</span><span class="type-visible" aria-hidden="true"></span><span class="type-accessible">Press &amp; Recognition</span></span></h2>
+        <p class="media-subtitle"><span class="type-line" data-type-speed="25"><span class="type-reserve" aria-hidden="true">Selected features across research, media, and impact.</span><span class="type-visible" aria-hidden="true"></span><span class="type-accessible">Selected features across research, media, and impact.</span></span></p>
         <div class="star-trajectory">
           <svg class="star-trail" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="trail-gradient" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a6a6a1" stop-opacity=".08"/><stop offset=".6" stop-color="#e0e0dc" stop-opacity=".42"/><stop offset="1" stop-color="#d8bf85" stop-opacity=".85"/></linearGradient><linearGradient id="future-gradient" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d8bf85" stop-opacity=".85"/><stop offset=".55" stop-color="#d8bf85" stop-opacity=".35"/><stop offset="1" stop-color="#d8bf85" stop-opacity="0"/></linearGradient></defs><path d="M50 12 C 9 65, 92 111, 50 145 S 9 244, 50 279 S 86 361, 50 394" fill="none" stroke="url(#trail-gradient)" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path class="future-trail" fill="none" stroke="url(#future-gradient)" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
           <ol class="publications media-timeline">
@@ -116,7 +124,6 @@
             <time class="timeline-date" datetime="2026-12">December 2026</time>
             <div class="paper-meta">Georgia Tech Research News Center</div>
             <div class="paper-title"><a href="https://www.news.research.gatech.edu/2026/12/03/georgia-tech-researchers-show-how-design-more-accessible-ai" target="_blank" rel="noopener noreferrer">Georgia Tech Researchers Show How to Design More Accessible AI <span aria-hidden="true">↗</span></a></div>
-            <div class="recognition-badges"><span class="recognition-badge award-badge">🏆 Best Paper Honorable Mention · ACM IDC 2026 (WIP)</span></div>
           </li>
           </ol>
         </div>
@@ -157,6 +164,33 @@
         alignTrail();
         if ('ResizeObserver' in window) new ResizeObserver(alignTrail).observe(track);
         else window.addEventListener('resize', alignTrail);
+      })();
+    </script>
+    <script>
+      (() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const lines = [...document.querySelectorAll('.type-line')];
+        if (!lines.length) return;
+        lines.forEach(line => line.classList.add('is-typing'));
+        let current = 0;
+        function typeNext() {
+          const line = lines[current++];
+          if (!line) return;
+          const full = line.querySelector('.type-reserve').textContent;
+          const visible = line.querySelector('.type-visible');
+          const speed = Number(line.dataset.typeSpeed);
+          let index = 0;
+          function tick() {
+            visible.textContent = full.slice(0, ++index);
+            if (index < full.length) window.setTimeout(tick, speed);
+            else {
+              line.classList.remove('is-typing');
+              window.setTimeout(typeNext, 130);
+            }
+          }
+          tick();
+        }
+        typeNext();
       })();
     </script>
     <!-- Cloudflare Web Analytics -->
