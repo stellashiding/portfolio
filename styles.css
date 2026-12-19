@@ -1,11 +1,11 @@
 :root {
-  --background: #111111;
-  --text: #d6d6d2;
-  --heading: #f5f4ef;
-  --muted: #a6a6a1;
-  --blue: #f5f4ef;
-  --line: #363635;
-  --gold: #deded8;
+  --background: #ffffff;
+  --text: #30363c;
+  --heading: #17212b;
+  --muted: #59636c;
+  --blue: #255478;
+  --line: #e0e4e7;
+  --gold: #765525;
   --width: 960px;
 }
 
@@ -42,7 +42,7 @@ p { margin: 0 0 18px; }
 .projects-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
 .project-card { min-width: 0; padding: 46px 0; border-top: 1px solid var(--line); scroll-margin-top: 28px; }
 .project-card.text-only { grid-template-columns: minmax(0, 1fr); }
-.project-image { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line); border-radius: 4px; background: #1c1c1c; }
+.project-image { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line); border-radius: 4px; background: #f4f5f5; }
 .award-image { object-position: center top; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 13px; }
 .project-tag { color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
@@ -55,8 +55,8 @@ p { margin: 0 0 18px; }
 .paper-card:last-child { margin-bottom: 0; }
 .paper-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
 .venue-tag, .award-tag { padding: 2px 7px; border-radius: 2px; font-size: 10px; font-weight: 600; letter-spacing: 0.3px; line-height: 1.7; text-transform: uppercase; }
-.venue-tag { background: #252525; color: var(--text); }
-.award-tag { background: #282828; color: var(--gold); }
+.venue-tag { background: #eef3f6; color: var(--text); }
+.award-tag { background: #faf1df; color: var(--gold); }
 .paper-title { color: var(--heading); font-size: 16px; font-weight: 600; line-height: 1.65; }
 .paper-title a { color: inherit; }
 .paper-title a:hover { color: var(--blue); }
@@ -121,7 +121,7 @@ p { margin: 0 0 18px; }
 
 /* Monochrome identity and persistent, shared navigation. */
 html { scroll-padding-top: 104px; }
-body { color-scheme: dark; }
+body { color-scheme: light; }
 .site-header {
   position: sticky; top: 0; z-index: 20; min-height: 80px;
   background: var(--background);
@@ -138,9 +138,9 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 
 /* Homepage: a centered typographic cover. */
 body.home {
-  --background: #111111; --heading: #f5f4ef; --text: #d6d6d2;
-  --muted: #a6a6a1; --blue: #f5f4ef; --line: #363635;
-  min-height: 100svh; color-scheme: dark; background: var(--background);
+  --background: #ffffff; --heading: #17212b; --text: #30363c;
+  --muted: #59636c; --blue: #255478; --line: #e0e4e7;
+  min-height: 100svh; color-scheme: light; background: var(--background);
 }
 .home .site-header, .cover-page { width: min(1120px, calc(100% - 80px)); }
 .home .skip-link { background: var(--background); }
@@ -155,7 +155,7 @@ body.home {
 .cover-alias { color: var(--muted); font-size: 13px; margin: 12px 0 22px; letter-spacing: 2px; }
 .cover-portrait {
   width: 160px; aspect-ratio: 4 / 5; margin: 0 auto 22px;
-  border: 1px solid #484847; background: #d3d3d3;
+  border: 1px solid var(--line); background: #f4f5f5;
 }
 .cover-portrait img {
   width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
@@ -244,11 +244,11 @@ body.home {
 .home .site-header::before {
   content: ""; position: absolute; z-index: -1;
   inset: 0 calc((min(1120px, 100vw - 80px) - 100vw) / 2);
-  background: rgba(17, 17, 17, .95);
+  background: rgba(255,255,255,.98);
 }
 .cover-portrait {
   width: 160px; height: 160px; aspect-ratio: 1;
-  overflow: hidden; border-radius: 50%; border: 1px solid #555551;
+  overflow: hidden; border-radius: 50%; border: 1px solid var(--line);
 }
 .cover-portrait img { object-position: center 22%; }
 .cover-alias { letter-spacing: .6px; }
@@ -338,4 +338,34 @@ html { scrollbar-gutter: stable; }
 .citation-note a {
   color: inherit; text-decoration: underline;
   text-decoration-color: #777773; text-underline-offset: 3px;
+}
+
+/* Light academic portfolio: quiet typography and content-first layout. */
+.home .site-header { background: var(--background); }
+.home .site-header::before { content: none; }
+.cover-page { max-width: 960px; padding: clamp(38px, 7vw, 76px) 0 70px; }
+.cover { padding: 0; max-width: 720px; margin: 0 auto; }
+.cover-title { font-size: clamp(38px, 5vw, 58px); white-space: normal; }
+.cover-portrait { width: 160px; height: 160px; margin-bottom: 20px; }
+.cover .eyebrow { color: var(--blue); font-weight: 600; }
+.cover-description { max-width: 580px; margin: 22px auto 16px; text-wrap: pretty; }
+.home-news { max-width: 650px; margin: 36px auto 0; padding: 22px 0 0; border-top: 1px solid var(--line); }
+.home-news h2, .bio-media h2 { margin: 0 0 14px; color: var(--heading); font-size: 21px; font-weight: 600; letter-spacing: -.3px; }
+.home-news p { font-size: 15px; margin: 0; line-height: 1.75; }
+.home-news time { color: var(--muted); font-size: 13px; }
+.home-news a, .bio-media a { text-decoration: underline; text-decoration-color: #9aafbf; }
+.bio-media { max-width: 720px; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 26px; }
+.media-list { list-style: none; padding: 0; margin: 0; }
+.media-list li { margin: 0; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.media-list li:last-child { border-bottom: none; }
+.media-list .media-date { margin: 0 0 3px; color: var(--muted); font-size: 12px; }
+.media-list a { font-size: 15px; font-weight: 550; line-height: 1.5; }
+.featured-paper { padding: 14px 17px; background: #f6f9fb; border-left: 3px solid var(--blue); border-radius: 0 4px 4px 0; }
+.status-tag { color: #315d49; background: #e8f1eb; padding: 2px 7px; border-radius: 2px; font: inherit; font-size: 10px; font-weight: 600; letter-spacing: .3px; line-height: 1.7; text-transform: uppercase; }
+.paper-title a:hover { text-decoration: underline; }
+@media (max-width: 540px) {
+  .cover-page { padding-top: 34px; }
+  .cover-portrait { width: 144px; height: 144px; }
+  .home-news { margin-top: 30px; }
+  .featured-paper { padding: 12px 13px; }
 }
