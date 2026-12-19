@@ -397,3 +397,13 @@ html { scrollbar-gutter: stable; }
   .selected-projects { gap: 27px; }
   .bio-service p { font-size: 15px; }
 }
+
+/* Two-page portfolio: publications and projects in a unified research profile. */
+.site-nav { grid-template-columns: 56px max-content; column-gap: 25px; }
+.site-nav a { white-space: nowrap; }
+.home-news p + p { margin-top: 12px; }
+.bio-projects { margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--line); }
+.bio-projects > h2 { color: var(--heading); font-size: 21px; font-weight: 600; letter-spacing: -.3px; margin: 0 0 22px; }
+@media (max-width: 540px) {
+  .site-nav { column-gap: 18px; }
+}

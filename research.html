@@ -1,63 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light">
-    <title>Projects | Shi Ding</title>
-    <meta name="description" content="Selected research projects by Shi Ding in human–AI interaction, accessible learning, and AI evaluation."> <link rel="stylesheet" href="styles.css?v=20261220-projects">
-  </head>
-  <body class="projects-page">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="bio.html">Bio</a>
-        <a href="research.html" aria-current="page">Projects</a>
-      </nav>
-    </header>
-    <main class="page" id="main">
-      <header class="page-intro">
-        <h1>Selected Projects</h1>
-      </header>
-      <section class="selected-projects" aria-label="Research projects">
-        <article class="project-tile" id="earsketch-ai" aria-labelledby="earsketch-ai-title">
-          <img class="tile-image" src="assets/earsketch-ai-concept-v2.webp" alt="Concept illustration of AI-assisted creative coding and musical collaboration" width="768" height="512" decoding="async">
-          <div class="tile-body">
-            <h2 id="earsketch-ai-title">EarSketch AI</h2>
-            <p class="tile-topics">Human–AI Interaction · Generative AI · Human Agency</p>
-            <p>Designing and evaluating AI assistants for expressive programming in EarSketch. This work explores how learners critically evaluate AI guidance while retaining control over their creative decisions.</p>
-            <div class="tile-links">
-              <a href="https://earsketch.gatech.edu/landing/#/" target="_blank" rel="noopener noreferrer">Visit EarSketch</a>
-              <a id="chi-2027" href="bio.html#chi-2027">Related publications (CHI, IDC, AIED)</a>
-            </div>
-          </div>
-        </article>
-        <article class="project-tile" id="accessible-earsketch" aria-labelledby="accessible-earsketch-title">
-          <img class="tile-image" src="assets/accessible-earsketch-concept.webp" alt="Concept illustration of accessible music coding with a tactile display and audio feedback" width="768" height="512" decoding="async">
-          <div class="tile-body">
-            <h2 id="accessible-earsketch-title">Accessible Learning Technologies</h2>
-            <p class="tile-topics">Accessibility · Inclusive Computing · Co-Design</p>
-            <p>Designing inclusive computing environments through sustained co-design with learners and educators, with a focus on non-visual interaction and accessible programming.</p>
-            <div class="tile-links">
-              <a href="bio.html#assets-2025">Related work (ASSETS, TACCESS)</a>
-            </div>
-          </div>
-        </article>
-        <article class="project-tile" id="ai-evaluation" aria-labelledby="ai-evaluation-title">
-          <img class="tile-image" src="assets/ai-evaluation-spatial-v3.webp" alt="Concept illustration of AI conversation trajectories and evaluation" width="768" height="512" decoding="async">
-          <div class="tile-body">
-            <h2 id="ai-evaluation-title">Human-Centered AI Evaluation Infrastructure</h2>
-            <p class="tile-topics">AI Evaluation · AI Safety · Reliability</p>
-            <p>Developing evaluation methods and infrastructure for trustworthy human–AI interactions, with a focus on diagnosing multi-turn behavioral failures and supporting human judgment.</p>
-            <div class="tile-links">
-              <a href="bio.html#acl-2026">Related publications (ACL, NeurIPS, SIGCSE TS)</a>
-            </div>
-          </div>
-        </article>
-      </section>
-    </main>
-    <!-- Cloudflare Web Analytics -->
-    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f10ad6cace624f6e9a9b7672affa27c0"}'></script>
-    <!-- End Cloudflare Web Analytics -->
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Selected Projects | Shi Ding</title>
+  <link rel="canonical" href="https://stellashiding.github.io/portfolio/bio.html">
+  <link rel="stylesheet" href="styles.css?v=20261220-about">
+  <script>
+    const preserved = ['#earsketch-ai', '#accessible-earsketch', '#ai-evaluation', '#chi-2027', '#idc-2026'];
+    location.replace('bio.html' + (preserved.includes(location.hash) ? location.hash : '#projects'));
+  </script>
+</head>
+<body>
+  <main class="page">
+    <h1>Selected Projects</h1>
+    <p>Projects are now part of <a href="bio.html#projects">About &amp; Research</a>.</p>
+  </main>
+</body>
 </html>
