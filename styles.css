@@ -407,3 +407,6 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 540px) {
   .site-nav { column-gap: 18px; }
 }
+
+/* Compact project illustrations on the research profile. */
+.bio-projects .tile-image { width: 100%; max-width: 220px; height: auto; }
